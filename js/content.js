@@ -108,6 +108,8 @@ export const projects = [
       { src: "/images/uriel-lyrics.jpg", alt: "The Now playing panel open beside the home screen, with the cover and the current lyric line" },
       { src: "/images/uriel-karaoke.jpg", alt: "Fullscreen karaoke: album art and controls on the left, synced lyrics on the right" },
       { src: "/images/uriel-audio.jpg", alt: "The Audio panel on its Equalizer tab, with a ten-band curve dialled in" },
+      { src: "/images/uriel-phone.jpg", alt: "Uriel on a phone: the home screen, Now playing with synced lyrics, and On repeat with play counts" },
+      { src: "/images/uriel-phone-search.jpg", alt: "Uriel on a phone: search results for Chappell Roan, and the Up next queue" },
     ],
     body: `
       <p>Uriel is a music player for Windows, macOS, Linux, Android and iPhone. It streams from YouTube,
