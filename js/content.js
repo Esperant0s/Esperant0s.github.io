@@ -77,10 +77,14 @@ export const projects = [
         <li><strong>Movies and series</strong> with resume, a next-episode countdown, and menus for audio,
         subtitles, quality, speed and picture fit. It remembers your language choices.</li>
         <li><strong>Live TV</strong> with a guide showing what's on now and next, instant channel zapping,
-        typing a channel number, jumping back to the previous channel, and favourites.</li>
+        typing a channel number, jumping back to the previous channel, and favourites. If a stream fails
+        because every connection on your account is in use, it tells you so.</li>
         <li><strong>Region filters</strong> that sort a huge catalogue into Arabic, Western, Turkish, Korean,
         Japanese, Anime, Kids, Sports and more, using category names, cast names and movie info.</li>
         <li><strong>Instant search</strong> with an on-screen keyboard.</li>
+        <li><strong>An idle screen</strong>: after a few minutes without a key press, a slideshow of titles
+        you're watching, My List and Top Picks takes over, with background art and plot. OK opens the title
+        on screen, and any other key takes you back.</li>
       </ul>
 
       <h2>How it's built</h2>
@@ -117,7 +121,9 @@ export const projects = [
       <h2>What it does</h2>
       <ul>
         <li><strong>Streaming and downloads</strong> from YouTube, YouTube Music and SoundCloud, with song
-        radio, a "My Wave" mix and crossfade between songs.</li>
+        radio, a "My Wave" mix, gapless playback and crossfade between songs.</li>
+        <li><strong>Playlist imports</strong> from Spotify, Apple Music and YouTube Music that pick the real
+        song over karaoke, cover and lyrics-video uploads, and stay synced with where they came from.</li>
         <li><strong>Lyrics</strong>: synced lyrics from the web, LRC files, word-by-word timing, translations
         and a fullscreen karaoke view.</li>
         <li><strong>Audio tools</strong>: an equalizer with presets, live speed control, reverb, and a small
@@ -149,6 +155,15 @@ export const projects = [
         <li><strong>A tidier interface.</strong> The player bar has centred, Spotify-style controls, the app
         opens about a second sooner and in your chosen theme, and each version only shows the settings that
         work on it.</li>
+        <li><strong>Downloads you can keep.</strong> Pick Original, M4A, MP3 or FLAC, and every saved song
+        gets its album, track, year and cover written into the file. Downloads keep going with the app in
+        the background, and on Android a song plays while it downloads, about a second to the first sound
+        instead of three.</li>
+        <li><strong>Easier to undo.</strong> Removing songs from a playlist, your favourites or the queue
+        shows an Undo button instead of asking first, and Back goes through every page you came from, at
+        the place you left it.</li>
+        <li><strong>Phone gestures.</strong> Swipe the mini player to skip, swipe a song to play it next,
+        and flick the player away to close it.</li>
         <li><strong>Bug fixes.</strong> I reviewed the whole codebase twice and fixed more than 40 bugs in
         playback, downloads, sync, track matching and the local server, and I keep fixing the ones people
         report.</li>
@@ -160,10 +175,12 @@ export const projects = [
       <p>The desktop app runs on Electron and the phone apps use Capacitor, and they share one JavaScript
       interface. The code is split into desktop, phone and shared folders. The phone layer is written in
       TypeScript, and Android's player is native Kotlin on Media3. yt-dlp and ffmpeg handle streams and
-      downloads and install themselves the first time you open the app. Builds for every platform are made
+      downloads and install themselves the first time you open the app. The desktop download went from
+      46 MB to under 8 MB once I dropped the libraries it no longer used. Builds for every platform are made
       by GitHub Actions and published on the Releases page.</p>
     `,
     links: [
+      { label: "Site", href: "https://esperant0s.github.io/Uriel/" },
       { label: "GitHub", href: "https://github.com/Esperant0s/Uriel" },
       { label: "Download", href: "https://github.com/Esperant0s/Uriel/releases/latest" },
     ],
