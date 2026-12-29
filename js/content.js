@@ -57,12 +57,12 @@ export const projects = [
     title: "Nova Player",
     description: "A Netflix-style IPTV player for Samsung smart TVs.",
     image: "/images/nova-player.jpg",
-    // Taken before the December 2026 redesign (top bar, full-screen Home, episode list).
+    // Taken in December 2026, after the redesign (top bar, full-screen Home, episode list), with the demo library.
     images: [
-      { src: "/images/nova-player.jpg", alt: "Nova's home screen in its first design: a big billboard for Tears of Steel above a row of recently added movies" },
-      { src: "/images/nova-player-details.jpg", alt: "A series page in the first design, with play and My List buttons, season tabs and episode thumbnails" },
-      { src: "/images/nova-player-live.jpg", alt: "The Live TV guide in the first design: channel groups, a channel list, and what's on now and next" },
-      { src: "/images/nova-player-search.jpg", alt: "Search in the first design, with an on-screen keyboard beside rows of results" },
+      { src: "/images/nova-player.jpg", alt: "Nova's home screen: a picture from Tears of Steel fills the screen, with its name and plot above a row of recently added movies" },
+      { src: "/images/nova-player-details.jpg", alt: "A series page with play, My List and star rating buttons above a list of the season's episodes with pictures and descriptions" },
+      { src: "/images/nova-player-live.jpg", alt: "The Live TV guide: channel groups, a channel list, and what's on now and next" },
+      { src: "/images/nova-player-search.jpg", alt: "Search, with an on-screen keyboard beside rows of recently added movies and series" },
     ],
     body: `
       <p>Nova Player is an IPTV app I built for my Samsung TV. I wanted something that feels like a
@@ -119,14 +119,14 @@ export const projects = [
     title: "Uriel",
     description: "A music player for computers and phones that streams, downloads and keeps a local library.",
     image: "/images/uriel.jpg",
-    // Taken before 1.7.4 and 1.7.5 (labelled sidebar, docked Now playing, five phone tabs, new themes).
+    // Taken with 1.7.5 (labelled sidebar, docked Now playing, five phone tabs), on a demo profile.
     images: [
-      { src: "/images/uriel.jpg", alt: "Uriel's home screen in an earlier version: a row of trending songs above the player bar, with a song playing" },
-      { src: "/images/uriel-lyrics.jpg", alt: "The Now playing panel open beside the home screen in an earlier version, with the cover and the current lyric line" },
+      { src: "/images/uriel.jpg", alt: "Uriel's home screen: a sidebar on the left, a row of trending songs in the middle, and Now playing with Up next on the right" },
+      { src: "/images/uriel-lyrics.jpg", alt: "The Now playing panel beside the home screen, with the cover and the current lyric line" },
       { src: "/images/uriel-karaoke.jpg", alt: "Fullscreen karaoke: album art and controls on the left, synced lyrics on the right" },
       { src: "/images/uriel-audio.jpg", alt: "The Audio panel on its Equalizer tab, with a ten-band curve dialled in" },
-      { src: "/images/uriel-phone.jpg", alt: "An earlier version of Uriel on a phone: the home screen, Now playing with synced lyrics, and On repeat with play counts" },
-      { src: "/images/uriel-phone-search.jpg", alt: "An earlier version of Uriel on a phone: search results for Chappell Roan, and the Up next queue" },
+      { src: "/images/uriel-phone.jpg", alt: "Uriel on a phone: the home screen, Now playing with synced lyrics, and On repeat with play counts" },
+      { src: "/images/uriel-phone-search.jpg", alt: "Uriel on a phone: SoundCloud search results for Chappell Roan, and the Up next queue" },
     ],
     body: `
       <p>Uriel is a music player for Windows, macOS, Linux, Android and iPhone. It streams from YouTube,
@@ -224,6 +224,8 @@ export const projects = [
     image: "/images/initiative.jpg",
     images: [
       { src: "/images/initiative.jpg", alt: "Initiative's front page in dark mode: Find a time that works for the whole group" },
+      { src: "/images/initiative-group.jpg", alt: "A group's week as a heatmap that gets brighter the more people are free, under a list of the best times" },
+      { src: "/images/initiative-poll.jpg", alt: "A date poll for a D&D session with three proposed times; Saturday is leading with four yes votes" },
     ],
     body: `
       <p>The hardest boss in any D&amp;D campaign is the calendar. I made Initiative for my own group, so we
