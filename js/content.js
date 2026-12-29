@@ -57,11 +57,12 @@ export const projects = [
     title: "Nova Player",
     description: "A Netflix-style IPTV player for Samsung smart TVs.",
     image: "/images/nova-player.jpg",
+    // Taken before the December 2026 redesign (top bar, full-screen Home, episode list).
     images: [
-      { src: "/images/nova-player.jpg", alt: "Nova's home screen: a big billboard for Tears of Steel above a row of recently added movies" },
-      { src: "/images/nova-player-details.jpg", alt: "A series page with play and My List buttons, season tabs and episode thumbnails" },
-      { src: "/images/nova-player-live.jpg", alt: "The Live TV guide: channel groups, a channel list, and what's on now and next" },
-      { src: "/images/nova-player-search.jpg", alt: "Search with an on-screen keyboard beside rows of results" },
+      { src: "/images/nova-player.jpg", alt: "Nova's home screen in its first design: a big billboard for Tears of Steel above a row of recently added movies" },
+      { src: "/images/nova-player-details.jpg", alt: "A series page in the first design, with play and My List buttons, season tabs and episode thumbnails" },
+      { src: "/images/nova-player-live.jpg", alt: "The Live TV guide in the first design: channel groups, a channel list, and what's on now and next" },
+      { src: "/images/nova-player-search.jpg", alt: "Search in the first design, with an on-screen keyboard beside rows of results" },
     ],
     body: `
       <p>Nova Player is an IPTV app I built for my Samsung TV. I wanted something that feels like a
@@ -70,30 +71,45 @@ export const projects = [
 
       <h2>What it does</h2>
       <p>You sign in with an Xtream Codes account or an M3U playlist from your IPTV provider, and Nova turns
-      it into a library you'd actually want to browse: a big billboard for whatever you're looking at, rows
-      for Continue Watching, My List and Recently Added, and a row for every category. There's also a demo
-      library, so you can try it without an account.</p>
+      it into a library you'd actually want to browse. The picture of whatever you're looking at fills the
+      screen, with one row of titles at a time underneath. Home stays short on purpose: Continue Watching,
+      My List, a few suggestions, what's new, and the categories you watch most. There's also a demo library,
+      so you can try it without an account.</p>
       <ul>
         <li><strong>Movies and series</strong> with resume, a next-episode countdown, and menus for audio,
-        subtitles, quality, speed and picture fit. It remembers your language choices.</li>
+        subtitles, quality, speed and picture fit. It remembers your language choices. A series page lists
+        the season's episodes with their pictures, lengths and descriptions.</li>
+        <li><strong>Suggestions</strong> based on what you watch and how you rate it, from 1 to 5 stars on the
+        remote's number keys. Your history and ratings never leave the TV.</li>
         <li><strong>Live TV</strong> with a guide showing what's on now and next, instant channel zapping,
         typing a channel number, jumping back to the previous channel, and favourites. If a stream fails
         because every connection on your account is in use, it tells you so.</li>
         <li><strong>Region filters</strong> that sort a huge catalogue into Arabic, Western, Turkish, Korean,
         Japanese, Anime, Kids, Sports and more, using category names, cast names and movie info.</li>
-        <li><strong>Instant search</strong> with an on-screen keyboard.</li>
+        <li><strong>Instant search</strong> with an on-screen keyboard in English and Arabic. It doesn't mind
+        missing accents, spaces or punctuation, so "spiderman" finds "Spider-Man".</li>
         <li><strong>An idle screen</strong>: after a few minutes without a key press, a slideshow of titles
         you're watching, My List and Top Picks takes over, with background art and plot. OK opens the title
         on screen, and any other key takes you back.</li>
       </ul>
+
+      <h2>Skipping without the wait</h2>
+      <p>Skipping used to take seconds, because every jump made the TV ask the provider for the video all over
+      again. So I wrote a small server for a computer that's always on at home, like a spare laptop.
+      It downloads the movie ahead of you and the TV plays from that copy, so a jump into a part it already has
+      is close to instant.</p>
+      <p>Jumping past the download was harder. Samsung's player freezes the whole app while it waits for
+      data, so Nova asks the server to fetch the first seconds at the new spot before the TV goes there. It also
+      gets a head start while you're still reading a title's page, and if the computer is off, everything plays
+      straight from the provider like before.</p>
 
       <h2>How it's built</h2>
       <p>It's plain HTML, CSS and JavaScript packaged as a Tizen web app, with no framework. The library is
       cached on the TV, so the app opens instantly and refreshes in the background, and only the cards on
       screen are drawn, so a 50,000-title catalogue scrolls as smoothly as a small one. On the TV it plays
       through Samsung's built-in video player, which handles live streams, HLS and MKV with hardware
-      decoding. On a computer it runs in the browser, with a small local server that gets around CORS for
-      testing.</p>
+      decoding. The home server is Node.js with no dependencies. On a computer the app runs in the browser, with
+      a small local server that gets around CORS for testing.</p>
     `,
     links: [{ label: "GitHub", href: "https://github.com/Esperant0s/nova-player" }],
   },
@@ -103,13 +119,14 @@ export const projects = [
     title: "Uriel",
     description: "A music player for computers and phones that streams, downloads and keeps a local library.",
     image: "/images/uriel.jpg",
+    // Taken before 1.7.4 and 1.7.5 (labelled sidebar, docked Now playing, five phone tabs, new themes).
     images: [
-      { src: "/images/uriel.jpg", alt: "Uriel's home screen: a row of trending songs above the player bar, with a song playing" },
-      { src: "/images/uriel-lyrics.jpg", alt: "The Now playing panel open beside the home screen, with the cover and the current lyric line" },
+      { src: "/images/uriel.jpg", alt: "Uriel's home screen in an earlier version: a row of trending songs above the player bar, with a song playing" },
+      { src: "/images/uriel-lyrics.jpg", alt: "The Now playing panel open beside the home screen in an earlier version, with the cover and the current lyric line" },
       { src: "/images/uriel-karaoke.jpg", alt: "Fullscreen karaoke: album art and controls on the left, synced lyrics on the right" },
       { src: "/images/uriel-audio.jpg", alt: "The Audio panel on its Equalizer tab, with a ten-band curve dialled in" },
-      { src: "/images/uriel-phone.jpg", alt: "Uriel on a phone: the home screen, Now playing with synced lyrics, and On repeat with play counts" },
-      { src: "/images/uriel-phone-search.jpg", alt: "Uriel on a phone: search results for Chappell Roan, and the Up next queue" },
+      { src: "/images/uriel-phone.jpg", alt: "An earlier version of Uriel on a phone: the home screen, Now playing with synced lyrics, and On repeat with play counts" },
+      { src: "/images/uriel-phone-search.jpg", alt: "An earlier version of Uriel on a phone: search results for Chappell Roan, and the Up next queue" },
     ],
     body: `
       <p>Uriel is a music player for Windows, macOS, Linux, Android and iPhone. It streams from YouTube,
@@ -130,42 +147,55 @@ export const projects = [
         and a fullscreen karaoke view.</li>
         <li><strong>Audio tools</strong>: an equalizer with presets, live speed control, reverb, and a small
         editor for trimming and exporting clips.</li>
-        <li><strong>Your look</strong>: an image, GIF or video background with optional glass blur, and a
-        compact layout with the queue and lyrics in a slide-over drawer.</li>
+        <li><strong>Sync</strong> between your own devices for playlists, favorites, history and themes. They
+        talk to each other directly, so there's no account and no server holding your data.</li>
       </ul>
 
       <h2>What I added</h2>
+      <h3>Listening</h3>
       <ul>
+        <li><strong>Smart shuffle.</strong> It looks at the genres in your queue and mixes in new songs in the
+        same proportions, about one every three or four. They're marked, they never get saved to your
+        playlists, and one you keep skipping stops coming back.</li>
+        <li><strong>Songs that start faster and fail less.</strong> Uriel keeps track of which source is
+        working and tries them in order, so when YouTube blocks a connection, the song starts from another
+        source in a couple of seconds. A stream that dies mid-song picks up again.</li>
         <li><strong>A native player on Android.</strong> Songs play through Android's own media player
         instead of a web page, so music keeps going with the screen off, and the lock screen, notification
-        and earbud buttons all work. A tap on your earbuds starts the last song even when Uriel is closed.
-        The equalizer, effects and crossfade run in the native player too.</li>
-        <li><strong>Songs that start faster and fail less.</strong> Uriel keeps track of which source is
-        working and tries them in order, so when YouTube blocks a connection a song starts from another
-        source in a couple of seconds, and one that can't be found says so right away. A stream that dies mid-song picks up again,
-        and you can play through your own YouTube sign-in if YouTube asks for one.</li>
-        <li><strong>In-app updates.</strong> Uriel downloads new versions itself and checks each file against
-        GitHub's checksum. It restarts into the new version on Windows, macOS and Linux and opens the installer
-        on Android.</li>
+        and earbud buttons all work. A tap on your earbuds starts the last song even when Uriel is
+        closed.</li>
+        <li><strong>Better offline.</strong> A small arrow marks every song that plays without internet.
+        Downloads come as Original, M4A, MP3 or FLAC, with the album, track, year and cover written into the
+        file.</li>
+      </ul>
+      <h3>Your library</h3>
+      <ul>
         <li><strong>Music already on your device.</strong> On a computer it finds songs in your Music and
         Downloads folders and plays them where they are, without copying them. On Android it reads the
         phone's music library, and on iPhone it reads Uriel's folder in the Files app.</li>
-        <li><strong>Better offline.</strong> A small arrow marks every song that plays without internet, and
-        saved songs start at once instead of searching online first.</li>
-        <li><strong>A bigger, safer library.</strong> Playlists, favorites and history moved to storage
-        without the old 5 MB limit, and a failed load can no longer wipe them.</li>
-        <li><strong>A tidier interface.</strong> The player bar has centred, Spotify-style controls, the app
-        opens about a second sooner and in your chosen theme, and each version only shows the settings that
-        work on it.</li>
-        <li><strong>Downloads you can keep.</strong> Pick Original, M4A, MP3 or FLAC, and every saved song
-        gets its album, track, year and cover written into the file. Downloads keep going with the app in
-        the background, and on Android a song plays while it downloads, about a second to the first sound
-        instead of three.</li>
-        <li><strong>Easier to undo.</strong> Removing songs from a playlist, your favourites or the queue
-        shows an Undo button instead of asking first, and Back goes through every page you came from, at
-        the place you left it.</li>
+        <li><strong>Playlist clean-up.</strong> Each playlist counts which songs you keep skipping, and you
+        can go through them and remove the ones you're tired of. Nothing goes unless you say so.</li>
+        <li><strong>Room to grow.</strong> Playlists, favorites and history moved to storage without the old
+        5 MB limit, each playlist is saved on its own, and a failed load can no longer wipe them.</li>
+        <li><strong>Easier to undo.</strong> Removing a song shows an Undo button instead of asking first, and
+        Back goes through every page you came from, at the place you left it.</li>
+      </ul>
+      <h3>The look</h3>
+      <ul>
+        <li><strong>A theme maker.</strong> Pick a ready-made theme or build your own, with colours, corners,
+        font, glass and background, a live preview, and a check that the text stays readable. The background
+        can glow in each song's cover colours without leaving your theme's.</li>
+        <li><strong>A new layout on computers.</strong> There's a sidebar with your playlists, a player bar
+        along the bottom, and on wide windows Now playing stays docked on the right with Up next under
+        it.</li>
         <li><strong>Phone gestures.</strong> Swipe the mini player to skip, swipe a song to play it next,
         and flick the player away to close it.</li>
+      </ul>
+      <h3>Under the hood</h3>
+      <ul>
+        <li><strong>Signed updates.</strong> On computers and Android, Uriel downloads new versions itself and
+        only installs one that matches GitHub's checksum and carries my signature, which I make on my own
+        computer.</li>
         <li><strong>Bug fixes.</strong> I reviewed the whole codebase twice and fixed more than 40 bugs in
         playback, downloads, sync, track matching and the local server, and I keep fixing the ones people
         report.</li>
@@ -176,15 +206,63 @@ export const projects = [
       <h2>How it's built</h2>
       <p>The desktop app runs on Electron and the phone apps use Capacitor, and they share one JavaScript
       interface. The code is split into desktop, phone and shared folders. The phone layer is written in
-      TypeScript, and Android's player is native Kotlin on Media3. yt-dlp and ffmpeg handle streams and
-      downloads and install themselves the first time you open the app. The desktop download went from
-      46 MB to under 8 MB once I dropped the libraries it no longer used. Builds for every platform are made
-      by GitHub Actions and published on the Releases page.</p>
+      TypeScript, and Android's player is native Kotlin on Media3. On computers, yt-dlp and ffmpeg handle
+      streams and downloads and install themselves the first time you open the app. Uriel's own code in the
+      desktop app went from 46 MB to under 8 MB once I dropped the extra copies of libraries it was carrying.
+      Builds are made by GitHub Actions and published on the Releases page.</p>
     `,
     links: [
       { label: "Site", href: "https://esperant0s.github.io/Uriel/" },
       { label: "GitHub", href: "https://github.com/Esperant0s/Uriel" },
       { label: "Download", href: "https://github.com/Esperant0s/Uriel/releases/latest" },
+    ],
+  },
+  {
+    slug: "initiative",
+    title: "Initiative",
+    description: "A shared scheduler that helps your group find a time when everyone can play.",
+    image: "/images/initiative.jpg",
+    images: [
+      { src: "/images/initiative.jpg", alt: "Initiative's front page in dark mode: Find a time that works for the whole group" },
+    ],
+    body: `
+      <p>The hardest boss in any D&amp;D campaign is the calendar. I made Initiative for my own group, so we
+      could stop asking "when is everyone free?" and just look. It works for game nights, book clubs, trips or
+      anything else you plan with friends, and it's free.</p>
+
+      <h2>What it does</h2>
+      <p>You make a group and send your friends its invite link. Everyone paints the hours they're usually
+      free, once, and the group page shows where those hours overlap.</p>
+      <ul>
+        <li><strong>A heatmap of the week</strong> that gets greener the more people are free. Tap a square to
+        see who can make it. The best times are listed for you, and if no time works for everyone, you get the
+        closest ones.</li>
+        <li><strong>Time zones, handled.</strong> Everyone sees every time in their own zone, on a 12 or
+        24-hour clock.</li>
+        <li><strong>Date polls.</strong> Propose a few times and let everyone answer Yes, If needed or No. A
+        poll can have a deadline, and the winning time becomes a session in one click.</li>
+        <li><strong>Sessions</strong> with RSVPs and notes. They can repeat every week or every few weeks, and
+        you can skip one week or change the whole series.</li>
+        <li><strong>Reminders</strong> by email and in your group's Discord channel, which also hears about new
+        polls and sessions.</li>
+        <li><strong>Your calendar, both ways.</strong> Link a Google, Apple or Outlook calendar and its events
+        count as busy. Only the start and end times are stored, never what the event is. Your sessions also
+        come with a private feed that you can add to your own calendar.</li>
+        <li><strong>Days away</strong>, for when your usual week doesn't apply.</li>
+      </ul>
+      <p>You can also install it on your phone like an app.</p>
+
+      <h2>How it's built</h2>
+      <p>It's a Next.js app in TypeScript with Supabase for accounts and the database, and it's built to run
+      entirely on free plans. Vercel's free plan only runs scheduled jobs once a day, which is no use for
+      reminders, so the database's own scheduler calls the site every ten minutes instead.</p>
+      <p>The tricky part was time. "Tuesdays from 7" has to stay at 7 when the clocks change, and the
+      clocks don't change on the same day everywhere. So weekly hours are kept in each person's own time zone
+      and only turned into real moments for the week you're looking at.</p>
+    `,
+    links: [
+      { label: "Site", href: "https://initiative-kappa.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Esperant0s/Initiative" },
     ],
   },
 ];
