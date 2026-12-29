@@ -9,6 +9,10 @@
 //     emoticons like ":(" are fine, they just don't count as words)
 //   - if it's longer than a few words, actually be about you ("I", "me", "my")
 //     rather than a random sentence that happens to include "sorry"
+//   - not insult the eye ("sorry, idiot"); being hard on yourself is fine
+//     (see insults.js)
+
+import { isInsulting } from "./insults.js";
 
 const APOLOGY = /\b(sorry|apologi[sz]e[ds]?|apologies|my bad|forgive me|pardon me|i regret|i was wrong|i messed up|my fault)\b/;
 // A "no" only takes the apology back when it's right before it ("not sorry",
@@ -35,6 +39,9 @@ export function judgeApology(text) {
   const words = said.match(/[a-z']+/g) || [];
 
   if (!words.length) return { ok: false, reply: "The eye is waiting for you to say something." };
+
+  // Checked first, so an insult spelled with symbols isn't mistaken for mashing.
+  if (isInsulting(text, APOLOGY)) return { ok: false, reply: "The eye heard that insult. Try again without it." };
 
   // Mostly symbols or digits, or words that aren't words: keyboard mashing.
   const letters = (said.match(/[a-z]/g) || []).length;
