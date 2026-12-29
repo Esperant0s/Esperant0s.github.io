@@ -41,6 +41,7 @@ export const about = {
 //   title: "My Project",
 //   description: "What it does, in one line.",
 //   image: "/images/my-project.png",          // card picture; 16:9 works best; omit for a plain glow
+//   imageAlt: "The main screen",             // optional: describes `image` in link previews if it is not the first slide
 //   images: [                                 // its page's slideshow; leave out to just show `image`
 //     { src: "/images/my-project.png", alt: "The main screen" },
 //     { src: "/images/my-project-2.png", alt: "The settings screen" },
@@ -221,7 +222,9 @@ export const projects = [
     slug: "initiative",
     title: "Initiative",
     description: "A shared scheduler that helps your group find a time when everyone can play.",
-    image: "/images/initiative-group.jpg",
+    // A closer crop of initiative-group.jpg, so the heatmap fills the card.
+    image: "/images/initiative-card.jpg",
+    imageAlt: "A heatmap of a group's week that gets brighter the more people are free",
     images: [
       { src: "/images/initiative-group.jpg", alt: "A group's week as a heatmap that gets brighter the more people are free, under a list of the best times" },
       { src: "/images/initiative.jpg", alt: "Initiative's front page in dark mode: Find a time that works for the whole group" },

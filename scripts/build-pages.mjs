@@ -36,7 +36,7 @@ const pages = [
       canonical: `projects/${p.slug}`,
       title: p.title,
       description: p.description,
-      image: p.image && { src: p.image, alt: p.images?.[0]?.alt || p.description, width: 1600, height: 900 },
+      image: p.image && { src: p.image, alt: p.imageAlt || p.images?.[0]?.alt || p.description, width: 1600, height: 900 },
     }))
   ),
   ...posts.map((p) => ({ route: `blog/${p.slug}`, title: p.title, description: p.description })),
