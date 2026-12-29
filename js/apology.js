@@ -11,10 +11,12 @@
 //     rather than a random sentence that happens to include "sorry"
 //   - not insult the eye ("sorry, idiot"); being hard on yourself is fine
 //     (see insults.js)
+//   - not call the eye a name it doesn't know ("sorry, walnut", see names.js)
 
 import { isInsulting } from "./insults.js";
+import { callsEyeNames } from "./names.js";
 
-const APOLOGY = /\b(sorry|apologi[sz]e[ds]?|apologies|my bad|forgive me|pardon me|i regret|i was wrong|i messed up|my fault)\b/;
+const APOLOGY = /\b(?:sorry|apologi[sz]e[ds]?|apologies|my bad|forgive me|pardon me|i regret|i was wrong|i messed up|my fault)\b/;
 // A "no" only takes the apology back when it's right before it ("not sorry",
 // "won't really apologize"), in the same clause: no comma between them and no
 // new "I ..." starting, so "I won't do it again, sorry" still counts.
@@ -24,6 +26,11 @@ const TAKEN_BACK =
 const EMOJI = /[\p{Extended_Pictographic}‍️]/gu;
 const EMOTICON = /(^|\s)(?:[:;=]'?-?[()[\]dpo3/\\|*]+|<\/?3+|t_t|;_;)(?=\s|$)/g;
 const ABOUT_ME = /\b(i|i'm|im|i've|i'll|me|my|mine|myself|we|us|our)\b/;
+// "I was rude, stupid and selfish" lists what you were. Without its commas, the
+// checks don't take "stupid" for a name you're calling the eye.
+const TRAIT =
+  "(?:rude|mean|selfish|careless|thoughtless|reckless|childish|immature|foolish|silly|bad|terrible|horrible|awful|nasty|cruel|clumsy|impatient|arrogant|ignorant|annoying|insensitive|inconsiderate|disrespectful|hasty|greedy|lazy|angry|tired|drunk|bored|wrong|stupid|dumb|pathetic|big|huge|total|complete)";
+const TRAIT_LIST = new RegExp(`\\b(${TRAIT}),\\s*(?=(?:and\\s+)?(?:an?\\s+)?${TRAIT}\\b)`, "gi");
 const VOWEL = /[aeiouy]/;
 
 function looksLikeWord(word) {
@@ -40,8 +47,10 @@ export function judgeApology(text) {
 
   if (!words.length) return { ok: false, reply: "The eye is waiting for you to say something." };
 
+  const listed = text.replace(TRAIT_LIST, "$1 and ").replace(/\band and\b/gi, "and");
+
   // Checked first, so an insult spelled with symbols isn't mistaken for mashing.
-  if (isInsulting(text, APOLOGY)) return { ok: false, reply: "The eye heard that insult. Try again without it." };
+  if (isInsulting(listed, APOLOGY)) return { ok: false, reply: "The eye heard that insult. Try again without it." };
 
   // Mostly symbols or digits, or words that aren't words: keyboard mashing.
   const letters = (said.match(/[a-z]/g) || []).length;
@@ -52,6 +61,7 @@ export function judgeApology(text) {
 
   if (TAKEN_BACK.test(said)) return { ok: false, reply: "The eye can tell you don't mean it." };
   if (!APOLOGY.test(said)) return { ok: false, reply: "That is not an apology." };
+  if (callsEyeNames(listed, APOLOGY)) return { ok: false, reply: "The eye doesn't go by that. Just say you're sorry." };
   if (words.length > 3 && !ABOUT_ME.test(said)) {
     return { ok: false, reply: "Whose apology is that? Say it like you mean it." };
   }
