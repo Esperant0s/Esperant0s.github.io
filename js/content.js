@@ -267,7 +267,7 @@ export const projects = [
   },
 ];
 
-// Each post gets a row on the Blog page and its own page. Example entry:
+// Each post gets a row on the Blog page and its own page, newest first. Example entry:
 // {
 //   slug: "my-post",                          // its address: /blog/my-post
 //   title: "My Post",
@@ -276,7 +276,86 @@ export const projects = [
 //   description: "One-line summary.",
 //   body: `<p>The post, in plain HTML.</p>`,
 // },
-export const posts = [];
+// In a body, <pre><code> makes a code block. Write its lines without indenting
+// them, and type &lt; for <, &amp; for &, and a backslash before any ` or ${.
+// <figure><img src="/images/..." alt="..."><figcaption> makes a captioned picture.
+export const posts = [
+  {
+    slug: "my-website-has-a-temper",
+    title: "My website has a temper",
+    date: "2026-12-30",
+    kind: "code",
+    description: "How the eye works, and how it decides if you're really sorry.",
+    body: `
+      <p>There's an eye on my <a href="/">home page</a>. It watches your cursor, it likes being petted, and
+      if you poke it too many times it locks you out of the whole site until you say sorry. Here's how it
+      works, including the part where it spent its first two months accepting insults as apologies.</p>
+
+      <h2>It watches</h2>
+      <p>The eye isn't a picture. It's drawn by code, spikes and all. The iris follows your cursor, but it
+      never jumps straight there. On every frame it covers 12% of the distance that's left, so it glides
+      and slows down as it arrives:</p>
+      <pre><code>look.x += (tx - look.x) * 0.12;
+look.y += (ty - look.y) * 0.12;</code></pre>
+      <p>It blinks every 6 to 12 seconds, and about one blink in ten is a double. Put your cursor right on
+      it and it stops blinking. It holds your gaze instead.</p>
+
+      <h2>It likes being petted</h2>
+      <p>Stroke your cursor back and forth across the eye. After a few quick changes of direction the pupil
+      goes big and round, like a happy cat's, and little hearts float up. On a keyboard, the left and right
+      arrow keys count as petting too.</p>
+      <figure>
+        <img src="/images/eye-happy.jpg" alt="The eye being petted: a big round pupil and brightly glowing spikes" />
+        <figcaption>A happy eye.</figcaption>
+      </figure>
+      <p>Petting also clears your record. The eye forgets your recent clicks and drops its scowl.</p>
+
+      <h2>It has a limit</h2>
+      <p>Click it once and it scowls at you for a couple of seconds, bloodshot veins included. Click it seven
+      times in three seconds and a ball of light gathers in the pupil, a laser fills your screen, and
+      you're locked out for five minutes. The time is saved in your browser, so reloading doesn't help, and
+      every page on the site turns into the same angry eye.</p>
+      <p>The laser has been there from the start. The first version of this site is from October 26, and the
+      laser went in at 11 that night.</p>
+
+      <h2>Saying sorry</h2>
+      <p>You can wait out the five minutes, or you can apologize. There's no AI reading your message, just a
+      short list of rules:</p>
+      <ul>
+        <li><strong>Say an actual apology.</strong> "Sorry", "my bad" and "forgive me" all work.</li>
+        <li><strong>Don't take it back.</strong> "Sorry not sorry" and "sorry lol" don't count.</li>
+        <li><strong>Use real words.</strong> Mashing the keyboard gets you "The eye can't make sense of
+        that."</li>
+        <li><strong>Make it about you.</strong> "Sorry the weather was bad today" gets you "Whose apology is
+        that? Say it like you mean it."</li>
+      </ul>
+      <p>The first version was too strict. It turned down "I won't do it again, sorry" because it saw "won't"
+      close to "sorry" and decided you were taking it back. It also thought crying emoji were gibberish. Both
+      were fixed two days later.</p>
+
+      <h2>Then it was too nice</h2>
+      <p>This week I caught the opposite problem. The rules checked that you said sorry, but not what you said
+      after it. So you could type "sorry, idiot" and get this:</p>
+      <blockquote><p>The eye accepts your apology.</p></blockquote>
+      <p>My first fix was a list of insults. A plain list would be unfair, though, because people are hard on
+      themselves when they apologize. "I'm sorry, I was an idiot" is a perfectly good apology. So the eye
+      reads the words around an insult to work out who it's about. If it's about you, fine. If it's about the
+      eye, you stay outside.</p>
+      <figure>
+        <img src="/images/eye-lockout.jpg" alt="The lockout page: a scowling eye above the words You have angered the eye, and its reply: The eye heard that insult. Try again without it." />
+        <figcaption>What "sorry, idiot" gets you now.</figcaption>
+      </figure>
+      <p>It sees through the usual tricks too. "1d10t", "i.d.i.o.t" and "idiooot" all read as the same word.
+      It only looks at whole words, so you can still be sorry you missed class.</p>
+      <p>Then I typed "sorry doodoohead" and it let me right in. No list can know every silly name somebody
+      makes up. So now it works the other way around too. If you say sorry and then call the eye a name it
+      doesn't know, that isn't an apology.</p>
+      <p>It still isn't perfect, and it only knows English.</p>
+
+      <p>Anyway, <a href="/">go say hi to it</a>. Be gentle. If you can't be gentle, you know what to say.</p>
+    `,
+  },
+];
 
 // Put photos in a /photos folder and list them here. Example entry:
 // { src: "/photos/sunset.jpg", alt: "Sunset over the harbor" },
