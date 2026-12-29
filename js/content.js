@@ -222,12 +222,10 @@ export const projects = [
     slug: "initiative",
     title: "Initiative",
     description: "A shared scheduler that helps your group find a time when everyone can play.",
-    // A closer crop of initiative-group.jpg, so the heatmap fills the card.
-    image: "/images/initiative-card.jpg",
-    imageAlt: "A heatmap of a group's week that gets brighter the more people are free",
+    image: "/images/initiative.jpg",
     images: [
-      { src: "/images/initiative-group.jpg", alt: "A group's week as a heatmap that gets brighter the more people are free, under a list of the best times" },
       { src: "/images/initiative.jpg", alt: "Initiative's front page in dark mode: Find a time that works for the whole group" },
+      { src: "/images/initiative-group.jpg", alt: "A group's week as a heatmap that gets brighter the more people are free, under a list of the best times" },
       { src: "/images/initiative-poll.jpg", alt: "A date poll for a D&D session with three proposed times; Saturday is leading with four yes votes" },
     ],
     body: `
