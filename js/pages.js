@@ -222,6 +222,10 @@ function postPage(slug) {
         <p class="sub"><em>${p.description}</em></p>
         <article class="content">${p.body}</article>
       </main>`,
+    mount(root) {
+      // Lets the arrow keys scroll a wide code block (Safari needs telling).
+      root.querySelectorAll(".content pre").forEach((block) => (block.tabIndex = 0));
+    },
   };
 }
 
