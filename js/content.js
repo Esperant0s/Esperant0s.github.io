@@ -284,6 +284,100 @@ export const projects = [
 // <figure><img src="/images/..." alt="..."><figcaption> makes a captioned picture.
 export const posts = [
   {
+    slug: "it-has-seen-your-downloads-folder",
+    title: "It has seen your Downloads folder",
+    date: "2027-01-01",
+    kind: "code",
+    description: "Ocelli sorts files and folders, finds them again by tag, and has more eyes than it needs.",
+    body: `
+      <p>I wanted a program that sorts my files and folders and lets me tag them, so I can find things again.
+      Now there is one. It's called Ocelli, it runs on Linux, and every tag in it is a small eye. Here's how
+      it got that way, including the part where it was teal.</p>
+
+      <h2>Sorting or tags, pick one</h2>
+      <p>The plan was to look online first and maybe fork something. About a dozen apps got checked. Some sort
+      files by rules but don't know what a tag is. Some have great tags but won't sort anything for you. None
+      of them did both well on Linux.</p>
+      <p>So Ocelli is two of them in one. The sorting comes from
+      <a href="https://github.com/hsr88/mouzi">Mouzi</a> by Krystian Welcel, which already had the rules, the
+      history and the undo button. The tags come from
+      <a href="https://github.com/TagStudioDev/TagStudio">TagStudio</a>, which had the best ones. Its tags can
+      have nicknames, colors and parents, so if Networks sits under Uni, looking for Uni finds both. Ocelli
+      wouldn't exist without either of them.</p>
+
+      <h2>The tags live on the files</h2>
+      <p>Ocelli writes each tag onto the file itself, in a small hidden label that Linux keeps with it. You can
+      read it without Ocelli:</p>
+      <pre><code>$ getfattr --only-values -n user.xdg.tags "Packing list.txt"
+travel</code></pre>
+      <p>Rename the file or move it somewhere else, and the tag goes along. Other programs can use the same
+      tags too, like Dolphin, KDE's file manager.</p>
+      <p>Mouzi had a bug that mattered here. Moving a file to another drive lost those hidden labels, so
+      sorting your files could have wiped their tags. That's fixed in Ocelli.</p>
+      <p>Some programs also drop the label when they save a file, because they quietly swap in a new one. So
+      Ocelli keeps a spare copy of every tag and puts it back.</p>
+      <p>It has one weak spot. A plain copy or a zip leaves the tags behind, and only the original keeps
+      them.</p>
+
+      <p>Only the name goes on the file, though. Nicknames, parents and colors stay in Ocelli's own database.</p>
+      <p>Finding things is one search box. <code>#travel</code> looks at tags only, <code>-invoice</code>
+      leaves the invoices out, and <code>path:Uni</code> looks in one place.</p>
+      <figure>
+        <img src="/images/ocelli-search.jpg" width="779" height="414" alt="Ocelli's search with five lecture files, most of them tagged Uni and Networks, each tag drawn as a small colored eye" />
+        <figcaption>Sample files. Nobody's real ones are this tidy.</figcaption>
+      </figure>
+
+      <h2>It has opinions</h2>
+      <p>Tagging a whole folder by hand is nobody's idea of fun, so Ocelli guesses. It looks at names, folders,
+      the words inside documents and the dates of photos, and compares them with what you've tagged before. It
+      also tells you why, and it learns from every yes and every no.</p>
+      <p>You decide how bold it gets. It can suggest a tag and wait, or tag by itself when it's sure, and you
+      can undo that too.</p>
+      <p>There's no AI model in there, just a lot of counting, and nothing leaves your computer. On a set of
+      made-up sample files, with five examples for each tag, 87 of 100 suggestions were right. For the ones
+      it's sure enough to add by itself, it was 98 of 100.</p>
+      <figure>
+        <img src="/images/ocelli-suggestions.jpg" width="1180" height="648" alt="The Suggestions page: a choice between Suggest and wait, Tag by itself and Off, and a list of files with a reason under each suggested tag" />
+        <figcaption>Every guess comes with a reason. One of the eyes blinked for the photo.</figcaption>
+      </figure>
+
+      <h2>It asks before it touches anything</h2>
+      <p>You write the rules. They go by type, name, size, age or tag, and they can move things, rename them or
+      tag them. They work on whole folders too. A program that moves your stuff around needs manners,
+      though:</p>
+      <ul>
+        <li><strong>It shows you first.</strong> Downloads starts in a review queue. You see what would go
+        where, and nothing moves until you say so.</li>
+        <li><strong>It can take it back.</strong> Every move is in the history, with an undo.</li>
+        <li><strong>It leaves code alone.</strong> A code project counts as one thing, so it never gets pulled
+        apart.</li>
+      </ul>
+
+      <h2>About that Downloads folder</h2>
+      <p>When I first ran Ocelli on my own laptop, it sorted my Downloads into neat new folders, all of them
+      inside Downloads. It made one for pictures while my real Pictures folder sat right there.</p>
+      <p>That's just how the default rules worked. Now pictures, documents, music and videos go to the folders
+      that already exist. If some other folder is full of similar files, it offers that one first. It even
+      offers to move the things its old version put in the wrong place.</p>
+
+      <h2>It used to be teal</h2>
+      <p>Its first name was Tidytag, and it was light and teal. That didn't last the evening. I wanted a name
+      that fits with everything else I make: Esper, eyes, watching.</p>
+      <p>Ocelli are the small, simple eyes that many insects have next to their big ones. It's also the word for
+      eye-shaped spots, like the ones on a butterfly's wings. That's pretty much what a tag is, a little spot
+      that makes something easy to see. So every tag became an eye in its own color.</p>
+      <p>Then it got the look of this site: the same font, the same menu with the slashes, and all 13 themes.
+      The three eyes in the corner follow your mouse. Of course they do.</p>
+
+      <h2>What it won't do</h2>
+      <p>It only runs on Linux, and GNOME's file manager doesn't show the tags. It's also just for me, so
+      there's no download. If you want something like it, start with Mouzi or TagStudio.</p>
+
+      <p>Anyway, that makes four eyes of mine that follow your cursor, counting
+      <a href="/blog/my-website-has-a-temper">the one on my home page</a>. I'm starting to see a pattern.</p>
+    `,
+  },
+  {
     slug: "my-website-has-a-temper",
     title: "My website has a temper",
     date: "2026-12-30",
