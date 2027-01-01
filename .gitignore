@@ -1,5 +1,6 @@
 # Local editor/preview settings
-.claude/
+.*/
+!.github/
 
 # Python cache from serve.py
 __pycache__/

@@ -28,7 +28,7 @@ export const about = {
   tech: [
     { label: "Languages", items: ["JavaScript", "TypeScript", "Python", "HTML", "CSS"] },
     { label: "Frameworks", items: ["Svelte", "React"] },
-    { label: "Tools", items: ["VS Code", "Figma", "Claude Code"] },
+    { label: "Tools", items: ["VS Code", "Figma"] },
   ],
   stack: ["HTML", "CSS", "Vanilla JS"],
   fonts: ["Monocraft"],
