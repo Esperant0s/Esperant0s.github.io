@@ -322,6 +322,7 @@ export const projects = [
     `,
     links: [
       { label: "GitHub", href: "https://github.com/Esperant0s/Ocelli" },
+      { label: "Download", href: "https://github.com/Esperant0s/Ocelli/releases/latest" },
     ],
   },
 ];
