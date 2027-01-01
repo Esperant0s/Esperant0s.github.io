@@ -268,6 +268,62 @@ export const projects = [
       { label: "GitHub", href: "https://github.com/Esperant0s/Initiative" },
     ],
   },
+  {
+    slug: "ocelli",
+    title: "Ocelli",
+    description: "A file organizer for Linux that sorts your files and finds them again by tag.",
+    image: "/images/ocelli.jpg",
+    // Taken with 0.3.0, on made-up sample files.
+    images: [
+      { src: "/images/ocelli.jpg", alt: "Ocelli's suggestions: a choice between Suggest and wait, Tag by itself and Off, and a list of files with a reason under each suggested tag" },
+      { src: "/images/ocelli-library.jpg", alt: "Ocelli's library: a search that finds five lecture files, with their tags drawn as small colored eyes" },
+    ],
+    body: `
+      <p>Ocelli sorts your files and folders by rules you set, and lets you tag them so you can find them again.
+      Every tag is a small eye. It's named after the simple eyes that insects have next to their big ones, and
+      the three in its corner follow your mouse.</p>
+      <p>It's my fork of <a href="https://github.com/hsr88/mouzi">Mouzi</a> by Krystian Welcel, which does the
+      sorting. The tags and the search are ported from
+      <a href="https://github.com/TagStudioDev/TagStudio">TagStudio</a>. I wanted both halves in one app and
+      couldn't find one on Linux. The <a href="/blog/it-has-seen-your-downloads-folder">blog post</a> tells the
+      whole story.</p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Rules</strong> that move, rename or tag files by type, name, size, age or tag. They work on
+        whole folders too.</li>
+        <li><strong>A preview first.</strong> The review queue shows what would go where, and every move can be
+        undone.</li>
+        <li><strong>Your own folders.</strong> Pictures, documents, music and videos go to the folders you
+        already have. If another folder is full of similar files, it offers that one.</li>
+        <li><strong>Tags on files and folders</strong>, with nicknames, colors and parents. Searching for a
+        parent finds everything below it.</li>
+        <li><strong>One search box</strong> for names, tags, types and places, with and, or and not.</li>
+      </ul>
+
+      <h2>What's different from Mouzi and TagStudio</h2>
+      <ul>
+        <li><strong>Tags live on the files.</strong> The name of a tag is written onto the file itself, so it
+        survives moves and renames, and programs like Dolphin can read it. A plain copy or a zip leaves it
+        behind.</li>
+        <li><strong>It suggests tags.</strong> Ocelli looks at names, folders, the words in documents and the
+        dates of photos, and learns from every yes and no. It can wait for your answer or tag by itself, and it
+        always says why. There's no AI model in it, and nothing leaves your computer.</li>
+        <li><strong>It looks like this site.</strong> Same font, same menu, same 13 themes.</li>
+      </ul>
+
+      <h2>How it's built</h2>
+      <p>It's a Tauri app: the window is React and TypeScript, and everything that touches files is Rust. Tags
+      are kept in the extended attributes that Linux file systems already have, with a copy in a small SQLite
+      database that makes searching fast and puts a tag back when another program drops it.</p>
+      <p>It's built for Ubuntu 24.04 and systems based on it, like Zorin OS 18. It's still very new, so look at the
+      preview before you let it loose on files you care about. Because of TagStudio's license, Ocelli is open
+      source under the GPL.</p>
+    `,
+    links: [
+      { label: "GitHub", href: "https://github.com/Esperant0s/Ocelli" },
+    ],
+  },
 ];
 
 // Each post gets a row on the Blog page and its own page, newest first. Example entry:
@@ -370,8 +426,9 @@ travel</code></pre>
       The three eyes in the corner follow your mouse. Of course they do.</p>
 
       <h2>What it won't do</h2>
-      <p>It only runs on Linux, and GNOME's file manager doesn't show the tags. It's also just for me, so
-      there's no download. If you want something like it, start with Mouzi or TagStudio.</p>
+      <p>It only runs on Linux, and GNOME's file manager doesn't show the tags. It's also very new, so look at
+      the preview before you let it loose on files you care about. If you want to try it, it's
+      <a href="https://github.com/Esperant0s/Ocelli">on GitHub</a>.</p>
 
       <p>Anyway, that makes four eyes of mine that follow your cursor, counting
       <a href="/blog/my-website-has-a-temper">the one on my home page</a>. I'm starting to see a pattern.</p>
